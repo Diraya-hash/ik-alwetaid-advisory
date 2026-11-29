@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "[ -f package.json ] || cd ik-lna-simulator && npm ci",
-  "buildCommand": "if [ -f package.json ]; then npm run build; else cd ik-lna-simulator && npm run build && rm -rf ../out && cp -R out ../out; fi",
+  "installCommand": "bash vercel-build.sh install",
+  "buildCommand": "bash vercel-build.sh build",
   "outputDirectory": "out",
   "headers": [
     {
