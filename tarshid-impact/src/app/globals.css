@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Manrope Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', 'IBM Plex Sans Arabic', Georgia, serif;
+  /* Light theme — off-white, deep forest, emerald, warm sand, restrained gold, charcoal */
+  --c-bg: 246 243 236;
+  --c-surface: 255 255 255;
+  --c-surface2: 239 234 224;
+  --c-ink: 20 32 27;
+  --c-muted: 86 99 92;
+  --c-line: 221 214 200;
+  --c-forest: 14 59 46;
+  --c-emerald: 15 122 87;
+  --c-mint: 31 167 122;
+  --c-sand: 217 199 163;
+  --c-gold: 150 112 36;
+  --c-charcoal: 27 31 29;
+  --c-warn: 166 92 20;
+  /* Validated chart series (dataviz validator: light surface #fff) */
+  --c-s1: 15 122 87;
+  --c-s2: 176 122 30;
+  color-scheme: light;
+}
+.dark {
+  --c-bg: 9 17 14;
+  --c-surface: 15 26 22;
+  --c-surface2: 21 36 30;
+  --c-ink: 236 232 223;
+  --c-muted: 156 168 161;
+  --c-line: 38 56 48;
+  --c-forest: 14 59 46;
+  --c-emerald: 52 196 142;
+  --c-mint: 95 220 170;
+  --c-sand: 205 185 143;
+  --c-gold: 214 177 96;
+  --c-charcoal: 27 31 29;
+  --c-warn: 232 160 90;
+  /* Validated chart series (dataviz validator: dark surface #0f1a16) */
+  --c-s1: 47 174 125;
+  --c-s2: 196 138 44;
+  color-scheme: dark;
+}
+[lang='ar'] {
+  --font-sans: 'IBM Plex Sans Arabic', 'Manrope Variable', system-ui, sans-serif;
+  --font-display: 'IBM Plex Sans Arabic', 'Fraunces Variable', serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: rgb(var(--c-bg)); color: rgb(var(--c-ink)); -webkit-font-smoothing: antialiased; }
+::selection { background: rgb(var(--c-emerald) / 0.25); }
+
+@layer components {
+  .page { @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-10; }
+  .kicker { @apply text-xs font-semibold uppercase tracking-[0.18em] text-emerald; }
+  [lang='ar'] .kicker { @apply tracking-normal text-sm; }
+  .h-section { @apply font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl; }
+  .card { @apply rounded-2xl border border-line bg-surface shadow-card; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-medium text-ink transition hover:border-emerald/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald; }
+  .chip[aria-pressed='true'] { @apply border-emerald bg-emerald text-white dark:text-charcoal; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-emerald focus-visible:ring-offset-bg; }
+  .btn-primary { @apply btn bg-emerald text-white hover:bg-mint dark:text-charcoal; }
+  .btn-ghost { @apply btn border border-line bg-surface text-ink hover:border-emerald/60; }
+  .num { font-variant-numeric: tabular-nums; }
+  .focus-ring { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald; }
+}
+
+/* Recharts: inherit theme */
+.recharts-cartesian-axis-tick-value { fill: rgb(var(--c-muted)); font-size: 11px; }
+.recharts-cartesian-grid line { stroke: rgb(var(--c-line)); }
+.recharts-tooltip-cursor { fill: rgb(var(--c-emerald) / 0.06); }
+
+/* Map */
+.region-path { transition: fill 200ms ease, stroke 200ms ease, opacity 200ms ease; cursor: pointer; }
+.region-path:focus-visible { outline: none; stroke: rgb(var(--c-gold)); stroke-width: 2.5; }
+
+/* Tour spotlight */
+.tour-active { outline: 2px solid rgb(var(--c-gold) / 0.6); outline-offset: -2px; }
