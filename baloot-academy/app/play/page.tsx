@@ -170,7 +170,7 @@ export default function PlayPage() {
             <p className="font-bold text-white">{VERDICT[verdict].title}</p>
             {complete && winner && (
               <p className="text-felt-50">
-                كسب الأكلة: <strong className={ourTeam ? 'text-emerald-300' : 'text-rose-300'}>{SEAT_NAME[winner]}</strong> ({ourTeam ? 'فريقك' : 'الخصم'})، وفيها {trickPoints(myPlay.map((p) => p.card), sc.contract)} نقطة.
+                كسب الأكلة: <strong className={ourTeam ? 'text-emerald-300' : 'text-rose-300'}>{SEAT_NAME[winner]}</strong> ({ourTeam ? 'فريقك' : 'الخصم'})، وفيها {trickPoints(myPlay.map((p) => p.card), sc.contract)} بنط.
               </p>
             )}
             {sc.notes?.[picked] && verdict !== 'best' && <p className="text-felt-50">{sc.notes[picked]}</p>}
