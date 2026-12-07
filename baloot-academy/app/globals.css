@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { -webkit-tap-highlight-color: transparent; }
+html { background-color: #0e3322; }
+body {
+  background: radial-gradient(ellipse 120% 60% at top, #1e6943 0%, #13432c 60%, #0e3322 100%) no-repeat;
+  background-color: #0e3322;
+  min-height: 100dvh;
+}
+:focus-visible { outline: 3px solid #e9c45a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
